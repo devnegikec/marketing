@@ -49,6 +49,15 @@ export function createApp(deps: AppDeps): express.Express {
   // ── CORS ──────────────────────────────────────────────────────────────────
   app.use(corsMiddleware);
 
+  // ── Root & health check ────────────────────────────────────────────────────
+  app.get('/', (_req: Request, res: Response) => {
+    res.json({ name: 'Content Automation Pipeline', status: 'running' });
+  });
+
+  app.get('/health', (_req: Request, res: Response) => {
+    res.json({ status: 'ok' });
+  });
+
   // ── Mount routers ─────────────────────────────────────────────────────────
   app.use('/api/briefs', createBriefsRouter(deps.briefs));
   app.use('/api/content-pieces', createContentPiecesRouter(deps.contentPieces));
